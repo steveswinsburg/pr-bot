@@ -24,8 +24,8 @@ See [SPEC.md](./SPEC.md) for behavior and permissions.
 | `@prbot resolve` | Merge the latest base into this branch (Update branch); auto-resolve conflicts favoring the PR branch when possible |
 | `@prbot resolve ours` | Merge base into head; on conflicts, keep the PR branch file |
 | `@prbot resolve theirs` | Merge base into head; on conflicts, keep the base file |
-| `@prbot rerun` | Re-run the latest Actions workflow for the PR HEAD commit |
-| `@prbot rerun failed` | Re-run only failed jobs on that latest run |
+| `@prbot rerun` | Re-run the latest Actions workflow run per workflow for the PR HEAD commit |
+| `@prbot rerun failed` | Re-run only failed jobs on each workflow whose latest run failed |
 | `@prbot ready` | Mark a draft PR ready for review |
 | `@prbot draft` | Convert an open PR back to draft |
 | `@prbot status` | Table of merge state, checks, reviews, branch (with hints) |
