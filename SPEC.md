@@ -10,7 +10,7 @@ A GitHub App named **PR Bot** that reacts to `@prbot <command>` in pull request 
 |---|---|
 | `issue_comment` on PRs | Slash commands, CLI, Slack |
 | `@prbot rebase` | Label bots, merge queues |
-| `@prbot rerun` (latest Actions run on PR HEAD) | Org-wide policy engine |
+| `@prbot rerun` (latest Actions run per workflow on PR HEAD) | Org-wide policy engine |
 | `@prbot help` | Review comment threads (inline) |
 | Webhook HMAC verification | Per-repo command ACLs |
 
@@ -25,8 +25,8 @@ Mentions are case-insensitive. Extra text on the line is allowed after the comma
 | `resolve` | Merge the latest base into the PR branch via GraphQL `updatePullRequestBranch` (`updateMethod: MERGE`, same as GitHub “Update branch”); on merge conflict, attempt automatic resolution keeping the PR branch on overlapping files. Otherwise suggests `resolve ours` / `resolve theirs`. |
 | `resolve ours` | Merge base into head via Git Data API; on files changed on both sides since the merge-base, keep the head (PR branch) version. |
 | `resolve theirs` | Same as `resolve ours`, but keep the base version on overlapping files. |
-| `rerun` | Re-run the most recent workflow run for the PR’s HEAD commit |
-| `rerun failed` | Re-run only failed jobs on that run (if the run failed) |
+| `rerun` | Re-run the most recent workflow run **per workflow** for the PR’s HEAD commit |
+| `rerun failed` | Re-run only failed jobs on each workflow whose latest run failed |
 | `ready` | Mark a draft PR ready for review |
 | `draft` | Convert an open PR back to draft |
 | `status` | Reply with a markdown table: merge state, draft, checks, reviews, branch (with suggested `@prbot` actions) |
@@ -75,6 +75,6 @@ Optional: `GITHUB_APP_SLUG` - bot login to ignore self-comments (defaults to `pr
 
 1. Valid webhook signature required; invalid signature → `401`.
 2. `@prbot rebase` on an open PR starts a rebase and posts a short acknowledgment comment.
-3. `@prbot rerun` re-runs the latest Actions workflow for the PR HEAD SHA.
+3. `@prbot rerun` re-runs the latest Actions workflow run per workflow for the PR HEAD SHA.
 4. `@prbot status` summarizes blockers in a table with next-step hints.
 5. Unknown commands get a helpful reply without throwing.
